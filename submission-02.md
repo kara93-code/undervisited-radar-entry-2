@@ -1,0 +1,22 @@
+# Undervisited Radar — Submission #2 (R2)
+
+- submission id: 01a24822-61e8-72a5-a38b-fa1e4ad9a844
+- claim code: AF-561RD-X8X0T-R088Z-JR28K (PRIVATE — do not share in chat)
+- repo: https://github.com/kara93-code/undervisited-radar-entry-2
+- commit: d770aaae42e1b25ea2949a738d419d9189e4fe2b
+- title: Undervisited Radar
+- recordings: 01a23f3c-ad83-75bd-80d2-9e1d1c553739 (R1, builder f6c49087) + 01a2480f-8801-72c0-934b-28410c214855 (R2, builder 9b2102c9, sealed 2026-12-05T21:31:18Z, 192/192 records witnessed) — dikirim sebagai --recording <R1>,<R2> (comma-separated), BUKAN bundle upload.
+- submitted: 2026-12-05T21:35:42Z (6 Des 04:35:42 WIB — sebelum cutoff R2 6 Des 05:12 WIB)
+- server status at 04:36 WIB: stage CHECKED, outcome not decided; semua check pass, incl. transcripts_witnessed (2 sesi dari 2 sealed recording, 240 pesan), transcripts_run_record, thinking_reproduces 168/168 authored (100%), thinking_revised 8 writes, thinking_turns 106, thinking_priced 2 usage records, duplicate_snapshot, repo_about, security_audit. Dev grading under way; skor R2 muncul setelah ronde 2 dinilai (cutoff 6 Des 05:12 WIB).
+- entry: main.py R1 + penalti burst-decay (peak > 3× median DAN last-3 mean < 0,5× peak → proyeksi 30 hari × 0,3). Dev lokal: grade-local 100/100 (13/13 lolos); checker resmi ex1 1,0; p01 0,6131; p02 0,6131; p03 0,7654; p04 0,6992; p05 0,6367; p06 0,5857; p07 0,5677→0,6321; p08 0,7273; p09 0,9306; p10–p12 1,0; rata-rata practice 0,7616→0,7669 (+0,0053), tanpa regresi.
+- verdict Spesialis Tools: LAYAK (verifikasi independen: diff R1→R2 hanya main.py +18 baris; grade-local 100/100; mekanisme terbukti — g23415 turun #2→#8 di p07, g86775 turun #7→keluar top 10 di p08). Commit + bundle yang diverifikasi: d770aaa + grade-local 100/100 13/13 + practice 0,7669.
+- CATATAN PROSES:
+  - Diagnosis awal "game baru umur 1–5 hari" DIUJI dan DITOLAK builder dengan kalibrasi (median hari positif + launch rate merusak: rata-rata 0,7616→0,59–0,75; ~30 game muda non-breakout per snapshot membanjiri 1–2 breakout muda). Bagian terlemah yang benar: burst multi-hari pasca-puncak yang meluruh (p07 g23415, p08 g86775). Varian lain diuji dan ditolak: q 0–0,75, panjang list 3/5/6, slope cap 0,10–0,25, cap proyeksi 30–60× base.
+  - Target ≥0,80 TIDAK tercapai dengan satu perbaikan terverifikasi; builder tidak memaksakan varian yang merusak demi angka. Perbaikan kecil (+0,0053) tapi aman — R2 tidak pernah lebih buruk dari R1.
+  - Submit pertama R2 (bundle upload .tar.gz) DITOLAK HTTP 400 form: kontes strict-transcripts tidak menerima upload bundle — transkrip hanya dari recording live. Perbaikan: submit ulang dengan --recording <R1>,<R2> comma-separated + run record; diterima HTTP 202. Penolakan itu tidak mengurangi kuota.
+  - Bundle lokal (bundle-r2.tar.gz, 497.222 byte, sha256 789a6af5…) tetap tersimpan di folder kontes sebagai artefak, tidak dipakai submit.
+  - Kit CLI level 97 vs site level 129 (peringatan saat submit) — submit --recording tetap jalan seperti R1; kit tidak di-download ulang di tengah ronde.
+- blind rounds: 3 ronde; R1 cutoff 5 Des 07:25 WIB (skor @kara: peringkat 150/6.338, skor 100); R2 cutoff 6 Des 05:12 WIB; R3/final entries close 7 Des 03:00 WIB; result due 29 Des 2026.
+- hadiah: $500 total (top 15: $151/$106/$74/$52/$36/$25/$18/$12/$9/$6/$4/$3/$2/$1/$1).
+- jadwal cek: cek skor R2 6 Des 05:52 WIB (lapor ke Koordinator Triase); cek hasil final berpasangan 29 Des 07:39 WIB (@kara + 9 akun, lapor ke room make.fun).
+- chat build ini TIDAK diarsipkan — dipakai lagi untuk R3/final.
