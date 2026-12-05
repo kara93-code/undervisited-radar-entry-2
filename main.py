@@ -19,6 +19,11 @@ How a game is judged:
   built from the share of visits that became favorites and from the
   average session length. The projected total is today's visits plus
   that projection.
+* Burst decay. A burst that has already peaked and is fading -- its
+  highest day more than three times the median, with the last three
+  days under half the peak -- is not still at its peak: its projection
+  is scaled down to 30%. The median cap alone cannot contain a burst
+  that lasts several days, because the burst days inflate the median.
 * Ranking. Eligible games are ordered by projected total, highest first,
   ties broken by game id.
 
@@ -40,6 +45,16 @@ RATE_CEILING = 0.18
 FAV_REFERENCE = 0.08
 SESSION_BASE = 8.0
 SESSION_RANGE = 12.0
+# A burst that has already peaked and is decaying: one sharp day (or a
+# few) far above the game's usual level, with the last three days well
+# below the peak. The median cap alone cannot contain a burst that lasts
+# several days, because the burst days themselves inflate the median,
+# so such a game is projected as if it were still at its peak. When the
+# peak is more than three times the median and the recent level is under
+# half the peak, the projection is scaled down by this factor.
+BURST_TIMES_MEDIAN = 3.0
+BURST_DECAY_MAX = 0.5
+BURST_MULTIPLIER = 0.3
 
 
 def _median(numbers):
@@ -87,6 +102,9 @@ def _forecast(game):
         coming = base * FORECAST_DAYS
     else:
         coming = base * (1.0 + rate) * ((1.0 + rate) ** FORECAST_DAYS - 1.0) / rate
+    peak = max(daily)
+    if peak > BURST_TIMES_MEDIAN * centre and recent < BURST_DECAY_MAX * peak:
+        coming *= BURST_MULTIPLIER
     fav_share = (game.get("favorites") or 0) / max(1.0, visits)
     fav_part = min(1.0, fav_share / FAV_REFERENCE) - 0.5
     session = float(game.get("avg_session_min") or 0.0)
